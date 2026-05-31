@@ -1,0 +1,48 @@
+{{- define "main" -}}
+
+<section class="angebot-page">
+  <div class="container px-5 py-5">
+
+    <header class="angebot-header mb-5">
+      <h1>{{ .Title }}</h1>
+      <div class="angebot-intro">
+        {{ .Content }}
+      </div>
+    </header>
+
+    <div class="angebot-stack">
+      {{ range $i, $page := .Pages.ByWeight }}
+        <article class="angebot-row {{ if modBool $i 2 }}angebot-row-reverse{{ end }}">
+
+          <div class="angebot-text-card">
+            <h2>
+              <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+            </h2>
+
+            <div class="angebot-summary">
+              {{ $page.Summary }}
+            </div>
+
+            <a class="angebot-button" href="{{ $page.RelPermalink }}">
+              Mehr erfahren
+            </a>
+          </div>
+
+          <div class="angebot-image-card">
+            {{ with $page.Params.image }}
+              <img src="{{ . }}" alt="{{ $page.Title }}">
+            {{ else }}
+              <div class="angebot-image-placeholder">
+                <span>{{ $page.Title }}</span>
+              </div>
+            {{ end }}
+          </div>
+
+        </article>
+      {{ end }}
+    </div>
+
+  </div>
+</section>
+
+{{- end -}}

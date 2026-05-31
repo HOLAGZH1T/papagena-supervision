@@ -1,0 +1,58 @@
+<!-- OVERRIDE FOOTER ACTIVE -->
+<footer class="site-footer">
+  <div class="container px-5 py-5">
+    <div class="row g-5">
+
+      <!-- LINKS: Kontaktinfos -->
+      <div class="col-12 col-lg-7">
+        <h3 class="footer-name mb-2">{{ .Site.Title }}</h3>
+
+        {{ with .Site.Params.subtitle }}
+          <p class="footer-subtitle mb-4">{{ . }}</p>
+        {{ end }}
+
+        {{ with .Site.Params.footer.phone }}
+          <div class="mb-4">
+            <div class="footer-label">Telefon</div>
+            <a class="footer-link" href="tel:{{ . | replaceRE `[^0-9\+]` `` }}">{{ . }}</a>
+          </div>
+        {{ end }}
+
+        {{ with .Site.Params.footer.email }}
+          <div class="mb-4">
+            <div class="footer-label">Email-Adresse</div>
+            <a class="footer-link" href="mailto:{{ . }}">{{ . }}</a>
+          </div>
+        {{ end }}
+
+        {{ with .Site.Params.footer.addressLines }}
+          <div class="mb-0">
+            <div class="footer-label">Praxis</div>
+            <div class="footer-value">
+              {{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}
+            </div>
+          </div>
+        {{ end }}
+      </div>
+
+      <!-- RECHTS: Navigation -->
+      <div class="col-12 col-lg-5">
+        <h3 class="footer-nav-title mb-4">Navigation</h3>
+
+        <ul class="footer-nav-list">
+          {{ range .Site.Menus.main }}
+            <li><a class="footer-nav-link" href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ end }}
+
+          {{ with site.GetPage "impressum" }}
+            <li><a class="footer-nav-link" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{ end }}
+          {{ with site.GetPage "datenschutz" }}
+            <li><a class="footer-nav-link" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</footer>

@@ -1,41 +1,227 @@
-baseURL = 'https://example.com'
-languageCode = ''
-title = 'Magnolia Default' # This can get overwritten by the single language files
-defaultContentLanguage = 'en'
-# defaultContentLanguageInSubDir = true
-enableRobotsTXT = true
+baseURL = "http://localhost:1313/"
+title = "KatjaGK Supervision"
 theme = "Magnolia"
-googleAnalytics = ""
 
-# BLOG
-# Uncomment if you want to disable all posts and tags rendering and indexing
-# ignoreFiles= ['posts/*']
-disableKinds = ['taxonomy', 'term']
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = false
 
+disableKinds = ["taxonomy", "term"]
 
-# Block AI crawlers to limit traffic
-  # robots.txt from https://robotstxt.com/ai
-  # Note that enabling this might impact SEO performance, since many search engines now
-  # use LLMs that gather data with these crawlers from across the web
 [params.robots]
   blockAIcrawlers = false
 
 [module]
-    [[module.mounts]]
-      source = "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
-      target = "assets/js/bootstrap.bundle.min.js"
-      [[module.mounts]]
-      source = 'assets'
-      target = 'assets'
-  # Prints warning if hugo version is too old
+  [[module.mounts]]
+    source = "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+    target = "assets/js/bootstrap.bundle.min.js"
+
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+
   [module.hugoVersion]
     extended = false
-    min = '0.129.0'
+    min = "0.129.0"
 
-
-  
-# To render some markdown otherwise unrendered
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+
+
+# =========================================================
+# LANGUAGES
+# =========================================================
+
+[languages]
+
+  # -------------------------
+  # DEUTSCH
+  # -------------------------
+  [languages.de]
+    disabled = false
+    languageCode = "de-DE"
+    languageName = "Deutsch"
+    weight = 1
+    contentDir = "content/de"
+    title = "KatjaGK Supervision"
+
+    [languages.de.params]
+      subtitle = "Supervision & Coaching"
+
+      [languages.de.params.footer]
+        contactName = "KatjaGK Supervision"
+        contactSubtitle = "Supervision & Coaching"
+        phone = "0151 40316908"
+        email = "info@domain.de"
+        addressTitle = "Praxis"
+        addressLines = ["Straße 1", "64293 Darmstadt"]
+        creditLine = "Webdesign: …"
+
+    [[languages.de.menu.main]]
+      name = "Start"
+      url = "/"
+      weight = 1
+
+    [[languages.de.menu.main]]
+      name = "Über mich"
+      url = "/ueber-mich/"
+      weight = 2
+
+    [[languages.de.menu.main]]
+      name = "Angebot"
+      url = "/angebot/"
+      weight = 3
+
+    [[languages.de.menu.main]]
+      name = "Arbeitsweise"
+      url = "/arbeitsweise/"
+      weight = 4
+
+    [[languages.de.menu.main]]
+      name = "Ablauf"
+      url = "/ablauf/"
+      weight = 5
+
+    [[languages.de.menu.main]]
+      name = "Kontakt"
+      url = "/kontakt/"
+      weight = 6
+
+    [[languages.de.menu.main]]
+      name = "Impressum"
+      url = "/impressum/"
+      weight = 90
+
+    [[languages.de.menu.main]]
+      name = "Datenschutz"
+      url = "/datenschutz/"
+      weight = 91
+
+
+  # -------------------------
+  # ENGLISH
+  # -------------------------
+  [languages.en]
+    disabled = false
+    languageCode = "en-US"
+    languageName = "English"
+    weight = 2
+    contentDir = "content/en"
+    title = "KatjaGK Supervision"
+
+    [languages.en.params]
+      subtitle = "Supervision & Coaching"
+
+      [languages.en.params.footer]
+        contactName = "KatjaGK Supervision"
+        contactSubtitle = "Supervision & Coaching"
+        phone = "0151 40316908"
+        email = "info@domain.de"
+        addressTitle = "Practice"
+        addressLines = ["Street 1", "64293 Darmstadt"]
+        creditLine = "Webdesign: …"
+
+    [[languages.en.menu.main]]
+      name = "Home"
+      url = "/en/"
+      weight = 1
+
+    [[languages.en.menu.main]]
+      name = "About"
+      url = "/en/ueber-mich/"
+      weight = 2
+
+    [[languages.en.menu.main]]
+      name = "Services"
+      url = "/en/angebot/"
+      weight = 3
+
+    [[languages.en.menu.main]]
+      name = "Approach"
+      url = "/en/arbeitsweise/"
+      weight = 4
+
+    [[languages.en.menu.main]]
+      name = "Process"
+      url = "/en/ablauf/"
+      weight = 5
+
+    [[languages.en.menu.main]]
+      name = "Contact"
+      url = "/en/kontakt/"
+      weight = 6
+
+    [[languages.en.menu.main]]
+      name = "Legal Notice"
+      url = "/en/impressum/"
+      weight = 90
+
+    [[languages.en.menu.main]]
+      name = "Privacy Policy"
+      url = "/en/datenschutz/"
+      weight = 91
+
+
+  # -------------------------
+  # ITALIANO
+  # -------------------------
+  [languages.it]
+    disabled = false
+    languageCode = "it-IT"
+    languageName = "Italiano"
+    weight = 3
+    contentDir = "content/it"
+    title = "KatjaGK Supervision"
+
+    [languages.it.params]
+      subtitle = "Supervisione & Coaching"
+
+      [languages.it.params.footer]
+        contactName = "KatjaGK Supervision"
+        contactSubtitle = "Supervisione & Coaching"
+        phone = "0151 40316908"
+        email = "info@domain.de"
+        addressTitle = "Studio"
+        addressLines = ["Via 1", "64293 Darmstadt"]
+        creditLine = "Webdesign: …"
+
+    [[languages.it.menu.main]]
+      name = "Home"
+      url = "/it/"
+      weight = 1
+
+    [[languages.it.menu.main]]
+      name = "Chi sono"
+      url = "/it/ueber-mich/"
+      weight = 2
+
+    [[languages.it.menu.main]]
+      name = "Servizi"
+      url = "/it/angebot/"
+      weight = 3
+
+    [[languages.it.menu.main]]
+      name = "Metodo"
+      url = "/it/arbeitsweise/"
+      weight = 4
+
+    [[languages.it.menu.main]]
+      name = "Come funziona"
+      url = "/it/ablauf/"
+      weight = 5
+
+    [[languages.it.menu.main]]
+      name = "Contatto"
+      url = "/it/kontakt/"
+      weight = 6
+
+    [[languages.it.menu.main]]
+      name = "Note legali"
+      url = "/it/impressum/"
+      weight = 90
+
+    [[languages.it.menu.main]]
+      name = "Privacy"
+      url = "/it/datenschutz/"
+      weight = 91

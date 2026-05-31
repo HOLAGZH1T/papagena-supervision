@@ -1,0 +1,2301 @@
+============================================================
+FILE: ./assets/scss/custom-variables.scss
+============================================================
+/* HERE YOU CAN DEFINE YOUR OWN CUSTOM VARIABLES FOR COLORS */
+
+/* You can uncomment and change these variables to change the theme appearance */
+
+// /* body color and background */
+// $body-bg: #ecebe9;
+// $body-color: #261c15;
+
+// /* main palette */
+// $primary: #3d3b8e;
+// $secondary: #E0DEDC;
+// $dark: $body-color;
+// $light: $body-bg /* used for text in dark sections */;
+
+// /* others */
+// $input-focus-border-color: $body-color;
+// $input-btn-focus-box-shadow: 0 0 1px 2px $body-color;
+// $border-color: tint-color($body-color, 85%);
+// $input-bg: tint-color($light, 15%);
+
+
+============================================================
+FILE: ./assets/scss/custom.scss
+============================================================
+/* =========================================================
+   iOS / Safari BLUE OVERSCROLL KILL (reliable approach)
+   Make body non-scrollable; scroll inside .site-viewport
+   ========================================================= */
+
+/* Canvas */
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #fff; /* <- das muss die “untere” Farbe sein */
+}
+
+/* Stop page itself from bouncing */
+body {
+  overflow: hidden;          /* <- wichtig */
+  position: fixed;           /* <- wichtig */
+  width: 100%;
+  height: 100%;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: auto;
+}
+
+/* The actual scroll container */
+.site-viewport {
+  height: 100%;
+  overflow-y: auto;          /* <- hier scrollt es jetzt */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: none;
+  background: transparent;
+}
+
+/* Your fixed background image layer */
+body.site-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/img/backgrnd.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -2;
+}
+
+/* Optional: slight veil */
+body.site-bg::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.08);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Ensure content does not paint a white panel over bg */
+#content, .site-main, main {
+  background: transparent !important;
+}
+
+/* =========================
+   NAVBAR: transparent + slim + custom hamburger->X
+   ========================= */
+
+/* =========================
+   NAVBAR: WHITE (like before) + slim + custom hamburger->X
+   ========================= */
+
+/* Header-Streifen + Navbar weiß */
+header,
+header.shadow-sm,
+.navbar {
+  background: #ffffff !important;
+}
+
+/* leichte Trennung statt komplett ohne */
+header.shadow-sm {
+  box-shadow: 0 .125rem .25rem rgba(0,0,0,.08) !important;
+}
+
+/* Slim (kannst du bei Bedarf auf .5rem erhöhen) */
+.navbar {
+  padding-top: .25rem !important;
+  padding-bottom: .25rem !important;
+}
+
+/* Text/Links gut lesbar auf weiß */
+.navbar .navbar-brand,
+.navbar .nav-link {
+  color: #0f1108 !important;
+}
+
+/* remove bootstrap default svg icon */
+.navbar .navbar-toggler-icon {
+  background-image: none !important;
+}
+
+/* smaller button */
+.navbar .navbar-toggler {
+  border: 0;
+  padding: .15rem .25rem;
+  box-shadow: none !important;
+}
+.navbar .navbar-toggler:focus {
+  box-shadow: none !important;
+}
+
+/* 3 bars icon container */
+.navbar .navbar-toggler-icon {
+  width: 1.4rem;
+  height: 1.05rem;
+  position: relative;
+  display: inline-block;
+}
+
+/* bars */
+.navbar .navbar-toggler-icon::before,
+.navbar .navbar-toggler-icon::after,
+.navbar .navbar-toggler-icon > span {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #0f1108;
+  border-radius: 2px;
+  transition: transform 180ms ease, top 180ms ease, opacity 140ms ease;
+}
+
+.navbar .navbar-toggler-icon::before { top: 0; }
+.navbar .navbar-toggler-icon > span { top: 50%; transform: translateY(-50%); }
+.navbar .navbar-toggler-icon::after  { top: 100%; transform: translateY(-100%); }
+
+/* X state */
+.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon > span {
+  opacity: 0;
+}
+.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* remove bootstrap default svg icon */
+.navbar .navbar-toggler-icon {
+  background-image: none !important;
+}
+
+/* smaller button */
+.navbar .navbar-toggler {
+  border: 0;
+  padding: .15rem .25rem;
+  box-shadow: none !important;
+}
+.navbar .navbar-toggler:focus {
+  box-shadow: none !important;
+}
+
+/* 3 bars icon container */
+.navbar .navbar-toggler-icon {
+  width: 1.4rem;
+  height: 1.05rem;
+  position: relative;
+  display: inline-block;
+}
+
+/* bars */
+.navbar .navbar-toggler-icon::before,
+.navbar .navbar-toggler-icon::after,
+.navbar .navbar-toggler-icon > span {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #0f1108;
+  border-radius: 2px;
+  transition: transform 180ms ease, top 180ms ease, opacity 140ms ease;
+}
+
+.navbar .navbar-toggler-icon::before { top: 0; }
+.navbar .navbar-toggler-icon > span { top: 50%; transform: translateY(-50%); }
+.navbar .navbar-toggler-icon::after  { top: 100%; transform: translateY(-100%); }
+
+/* X state */
+.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon > span {
+  opacity: 0;
+}
+.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* =========================
+   HERO CARD: matches your desired screenshot
+   ========================= */
+
+.hero-card {
+  max-width: 980px;
+  margin: 0 auto;
+  background: #f7eee8;          /* “helles rosa” wie in deinem Zielbild */
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.08);
+}
+
+/* image area with consistent spacing */
+.hero-media {
+  margin: 0;
+}
+
+.hero-img {
+  display: block;
+  width: 100%;
+  height: 320px;                /* anpassen, wenn du willst */
+  object-fit: cover;
+  object-position: center;
+  border-radius: 18px;          /* inner radius (image) */
+}
+
+/* panel area under image */
+.hero-panel {
+  margin-top: 22px;
+  padding: 0 8px 0;             /* leicht “luftig” wie im Beispiel */
+}
+
+.hero-title {
+  margin: 0 0 10px;
+}
+
+.hero-subtitle {
+  margin: 0 0 22px;
+}
+
+.hero-actions {
+  margin-bottom: 18px;
+}
+
+.hero-divider {
+  margin: 18px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(15,17,8,0.25);
+}
+
+/* responsive tweak */
+@media (max-width: 576px) {
+  .hero-card {
+    padding: 18px;
+  }
+  .hero-img {
+    height: 240px;
+  }
+}
+
+/* falls ein Wrapper die Canvas-Farbe “verdeckt” */
+#content,
+main,
+.site-main,
+.container {
+  background: transparent !important;
+}
+
+.site-footer {
+  background: #5b514f; /* dunkel-braun/grau wie Beispiel */
+  color: #fff;
+}
+
+.site-footer a { text-decoration: none; }
+
+.footer-name {
+  font-family: YesevaOne, serif;
+  font-size: 2rem;
+}
+
+.footer-subtitle {
+  font-size: 1.15rem;
+  opacity: .9;
+}
+
+.footer-label {
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-top: .25rem;
+}
+
+.footer-link,
+.footer-nav-link {
+  color: #c7c500; /* gelb-grün wie Beispiel */
+  font-weight: 600;
+}
+
+.footer-link:hover,
+.footer-nav-link:hover {
+  opacity: .85;
+}
+
+.footer-nav-title {
+  font-family: YesevaOne, serif;
+  font-size: 2rem;
+}
+
+.footer-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav-list li {
+  margin: .35rem 0;
+}
+
+.site-footer-credit {
+  background: rgba(0,0,0,.15);
+  color: rgba(255,255,255,.85);
+}
+
+/* ===== FOOTER: strict left alignment + light brown links ===== */
+
+.site-footer,
+.site-footer * {
+  text-align: left !important;
+}
+
+.site-footer-main {
+  background: #6a5f5c; /* dein dunkles braun/grau */
+  color: rgba(255,255,255,.9);
+  padding: 3rem 0;
+}
+
+.footer-grid {
+  justify-content: flex-start !important;
+  align-items: flex-start;
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start !important;
+}
+
+.footer-brand-title {
+  font-family: YesevaOne, serif;
+  font-size: 2.2rem;
+  margin: 0 0 .35rem 0;
+}
+
+.footer-brand-subtitle {
+  margin: 0 0 2rem 0;
+  opacity: .85;
+}
+
+.footer-block-title {
+  font-family: YesevaOne, serif;
+  font-size: 2rem;
+  margin: 0 0 1rem 0;
+}
+
+.footer-text {
+  margin: .35rem 0;
+}
+
+/* Links hellbraun */
+.footer-link {
+  color: #d8c3a5 !important; /* hellbraun */
+  text-decoration: none;
+}
+
+.footer-link:hover,
+.footer-link:focus {
+  color: #f0dfc9 !important;
+  text-decoration: underline;
+}
+
+/* Nav list clean */
+.footer-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-nav-list li {
+  margin: .45rem 0;
+}
+
+/* Credit bar */
+.site-footer-credit {
+  background: rgba(0,0,0,.15);
+  color: rgba(255,255,255,.85);
+  padding: .75rem 0;
+}
+
+.footer-credit-inner {
+  opacity: .9;
+}
+
+============================================================
+FILE: ./assets/scss/main.scss
+============================================================
+/* CUSTOM FONTS */
+@font-face {
+  font-family: 'JosefinSans';
+  src: url(../fonts/JosefinSans-VariableFont_wght.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'YesevaOne';
+  src: url(../fonts/YesevaOne-Regular.ttf) format('truetype');
+}
+
+/* ICONS */
+@font-face {
+  font-family: bootstrap-icons;
+  src: url(../fonts/bootstrap-icons.woff);
+}
+@import 'node_modules/bootstrap-icons/font/bootstrap-icons.scss';
+/*  */
+
+/* FUNCTIONS (from bootstrap, imported before bootstrap in order to define custom variables) */
+// Tint a color: mix a color with white
+@function tint-color($color, $weight) {
+  @return mix(white, $color, $weight);
+}
+
+// Shade a color: mix a color with black
+@function shade-color($color, $weight) {
+  @return mix(black, $color, $weight);
+}
+
+/* REDEFINE REQUIRED VARIABLES */
+
+/* body color and background */
+$body-bg: #f7eee8;  // heller als #e8d6cb (Beispiel)
+$body-color: #0f1108;
+
+/* palette */
+$primary: #73003c;
+$secondary: #e0dedc;
+$dark: $body-color;
+$light: $body-bg;
+$input-bg: tint-color($light, 15%);
+
+/* others */
+$input-focus-border-color: $body-color;
+$input-btn-focus-box-shadow: 0 0 1px 2px $body-color;
+$border-color: tint-color($body-color, 65%);
+
+/* IMPORT CUSTOM VARIABLES */
+@import 'custom-variables.scss';
+
+/* IMPORT BOOTSTRAP */
+@import 'node_modules/bootstrap/scss/bootstrap.scss';
+
+html {
+  scroll-padding-top: 100px;
+}
+
+main {
+  min-height: 50vh;
+}
+
+/* ICONS */
+.bi {
+  font-size: 1.25rem;
+}
+/*  */
+
+.background-image {
+  background-position: fixed;
+  background-position: 10%;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: YesevaOne;
+}
+
+p {
+  font-family: JosefinSans;
+}
+
+/* NAVBAR */
+
+.navbar {
+  background-color: shade-color($body-bg, 3%);
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Open Sans',
+    'Helvetica Neue',
+    sans-serif;
+}
+
+.logo {
+  max-height: 50px;
+}
+
+.nav-item {
+  .nav-menu {
+    position: relative;
+    text-transform: uppercase;
+    color: tint-color($body-color, 15%);
+
+    &::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 3px;
+      border-radius: 4px;
+      background-color: $body-color;
+      bottom: 0;
+      left: 0;
+      transform-origin: right;
+      transform: scaleX(0);
+      transition: transform 0.4s ease-in-out;
+    }
+    &:hover {
+      color: $body-color;
+    }
+    &:hover::after {
+      transform-origin: left;
+      transform: scaleX(1);
+    }
+  }
+  .nav-trad {
+    position: relative;
+    text-transform: uppercase;
+    color: tint-color($body-color, 15%);
+    width: 160px;
+
+    &:hover {
+      color: $body-color;
+    }
+    i {
+      font-size: 15px;
+    }
+    &::after {
+      font-size: 25px;
+    }
+  }
+}
+
+/* END-NAVBAR */
+
+/* BUTTONS */
+button {
+  font-family: JosefinSans;
+}
+/* END-BUTTONS */
+
+/* PROFILE PICTURE */
+
+.profile-img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+/* END-PROFILE-PICTURE */
+
+/* OFFICE */
+.gallery {
+  max-height: 35vh;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+/* END-OFFICE */
+
+/* FOOTER */
+footer {
+  background-color: shade-color($body-bg, 3%);
+  box-shadow: 0rem -0.25rem 0.25rem rgba(black, 0.075);
+
+  h6,
+  p {
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      Oxygen,
+      Ubuntu,
+      Cantarell,
+      'Open Sans',
+      'Helvetica Neue',
+      sans-serif;
+  }
+
+  hr {
+    width: 60px;
+    background-color: $body-bg;
+    height: 2px;
+  }
+}
+
+.copyright {
+  background-color: shade-color($body-bg, 15%);
+  p {
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      Roboto,
+      Oxygen,
+      Ubuntu,
+      Cantarell,
+      'Open Sans',
+      'Helvetica Neue',
+      sans-serif;
+    font-weight: 300;
+  }
+}
+
+/* END FOOTER */
+
+/* SINGLE POST */
+.post-img {
+  max-height: 30vh;
+  width: 100%;
+  object-fit: cover;
+}
+
+@include media-breakpoint-up(lg) {
+  .toc {
+    top: 120px;
+  }
+}
+/* END SINGLE POST */
+
+/* POST GRID */
+
+/* END POST GRID */
+
+/* MISC */
+.form-group {
+  font-family: JosefinSans;
+}
+
+.text-justify {
+  text-align: justify;
+}
+
+.language-flag {
+  width: 25px;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.dark-overlay {
+  opacity: 10%;
+}
+/*  */
+
+/* IMPORTING CUSTOM CSS */
+@import 'custom.scss';
+
+
+============================================================
+FILE: ./config/_default/config.toml
+============================================================
+baseURL = "http://localhost:1313/"
+languageCode = "de-DE"
+title = "KatjaGK Supervision"
+theme = "Magnolia"
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = false
+
+
+
+[languages]
+
+  [languages.de]
+    languageName = "Deutsch"
+    weight = 1
+    contentDir = "content/de"
+
+  [languages.en]
+    languageName = "English"
+    weight = 2
+    contentDir = "content/en"
+
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = false
+
+# BLOG
+# Uncomment if you want to disable all posts and tags rendering and indexing
+# ignoreFiles= ['posts/*']
+disableKinds = ['taxonomy', 'term']
+
+
+# Block AI crawlers to limit traffic
+  # robots.txt from https://robotstxt.com/ai
+  # Note that enabling this might impact SEO performance, since many search engines now
+  # use LLMs that gather data with these crawlers from across the web
+[params.robots]
+  blockAIcrawlers = false
+
+[module]
+    [[module.mounts]]
+      source = "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+      target = "assets/js/bootstrap.bundle.min.js"
+      [[module.mounts]]
+      source = 'assets'
+      target = 'assets'
+  # Prints warning if hugo version is too old
+  [module.hugoVersion]
+    extended = false
+    min = '0.129.0'
+
+
+  
+# To render some markdown otherwise unrendered
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+
+[menu]
+
+  [[menu.main]]
+    name = "Start"
+    url = "/"
+    weight = 1
+
+  [[menu.main]]
+    name = "Über mich"
+    url = "/ueber-mich/"
+    weight = 2
+
+  [[menu.main]]
+    name = "Angebot"
+    url = "/angebot/"
+    weight = 3
+
+  [[menu.main]]
+    name = "Arbeitsweise"
+    url = "/arbeitsweise/"
+    weight = 4
+
+  [[menu.main]]
+    name = "Ablauf"
+    url = "/ablauf/"
+    weight = 5
+
+  [[menu.main]]
+    name = "Kontakt"
+    url = "/kontakt/"
+    weight = 6
+
+
+
+============================================================
+FILE: ./config/_default/languages/.en.toml
+============================================================
+disabled = false
+languageCode = "en-US"
+languageName = "English"
+weight = 2
+contentDir = "content/en"
+
+title = "KatjaGK Supervision"
+
+[params]
+subtitle = "Supervision & Coaching"
+
+[[menu.main]]
+name = "Home"
+url = "/en/"
+weight = 1
+
+[[menu.main]]
+name = "About"
+url = "/en/ueber-mich/"
+weight = 2
+
+[[menu.main]]
+name = "Services"
+url = "/en/angebot/"
+weight = 3
+
+[[menu.main]]
+name = "Approach"
+url = "/en/arbeitsweise/"
+weight = 4
+
+[[menu.main]]
+name = "Process"
+url = "/en/ablauf/"
+weight = 5
+
+[[menu.main]]
+name = "Contact"
+url = "/en/kontakt/"
+weight = 6
+
+[params.footer]
+  contactName = "KatjaGK Supervision"
+  contactSubtitle = "Supervision & Coaching" # <- DE hat das bei dir offenbar manchmal nicht
+  phone = "0151 40316908"
+  email = "info@domain.de"
+  addressTitle = "Praxis"
+  addressLines = ["Straße 1", "64293 Darmstadt"]
+  creditLine = "Webdesign: …"
+
+============================================================
+FILE: ./config/_default/languages/.it.toml
+============================================================
+disabled = false
+languageCode = "it-IT"
+languageName = "Italiano"
+weight = 3
+contentDir = "content/it"
+
+title = "KatjaGK Supervision"
+
+[params]
+subtitle = "Supervisione & Coaching"
+
+[[menu.main]]
+name = "Home"
+url = "/it/"
+weight = 1
+
+[[menu.main]]
+name = "Chi sono"
+url = "/it/ueber-mich/"
+weight = 2
+
+[[menu.main]]
+name = "Servizi"
+url = "/it/angebot/"
+weight = 3
+
+[[menu.main]]
+name = "Metodo"
+url = "/it/arbeitsweise/"
+weight = 4
+
+[[menu.main]]
+name = "Come funziona"
+url = "/it/ablauf/"
+weight = 5
+
+[[menu.main]]
+name = "Contatto"
+url = "/it/kontakt/"
+weight = 6
+
+[params.footer]
+  contactName = "KatjaGK Supervision"
+  contactSubtitle = "Supervision & Coaching" # <- DE hat das bei dir offenbar manchmal nicht
+  phone = "0151 40316908"
+  email = "info@domain.de"
+  addressTitle = "Praxis"
+  addressLines = ["Straße 1", "64293 Darmstadt"]
+  creditLine = "Webdesign: …"
+
+============================================================
+FILE: ./config/_default/languages/de.toml
+============================================================
+disabled = false
+languageCode = "de-DE"
+languageName = "Deutsch"
+contentDir = "content/de"
+weight = 1
+title = "KatjaGK Supervision"
+
+[params]
+subtitle = "Supervision & Coaching"
+
+[[menu.main]]
+name = "Start"
+url = "/"
+weight = 1
+
+[[menu.main]]
+name = "Über mich"
+url = "/ueber-mich/"
+weight = 2
+
+[[menu.main]]
+name = "Angebot"
+url = "/angebot/"
+weight = 3
+
+[[menu.main]]
+name = "Arbeitsweise"
+url = "/arbeitsweise/"
+weight = 4
+
+[[menu.main]]
+name = "Ablauf"
+url = "/ablauf/"
+weight = 5
+
+[[menu.main]]
+name = "Kontakt"
+url = "/kontakt/"
+weight = 6
+
+[params.footer]
+  contactName = "KatjaGK Supervision"
+  contactSubtitle = "Supervision & Coaching" # <- DE hat das bei dir offenbar manchmal nicht
+  phone = "0151 40316908"
+  email = "info@domain.de"
+  addressTitle = "Praxis"
+  addressLines = ["Straße 1", "64293 Darmstadt"]
+  creditLine = "Webdesign: …"
+
+============================================================
+FILE: ./config/_default/params.toml
+============================================================
+subtitle = "Supervision & Coaching"
+
+============================================================
+FILE: ./content/de/_index.md
+============================================================
+---
+title: "KatjaGK Supervision"
+description: "Supervision & Coaching"
+---
+# KatjaGK Supervision
+
+**Supervision, Coaching und Begleitung** – klar, wertschätzend, professionell.
+
+What is Lorem Ipsum?
+Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+
+Why do we use it?
+It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).
+
+
+Where does it come from?
+Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+
+
+
+
+============================================================
+FILE: ./content/de/ablauf/index.md
+============================================================
+---
+title: "Ablauf & Rahmen"
+---
+
+# Ablauf & Rahmen
+
+- Dauer
+- Ort / Online
+- Honorar
+- Kontaktaufnahme
+
+
+============================================================
+FILE: ./content/de/angebot/_index.md
+============================================================
+---
+title: "Angebot"
+translationKey: "angebot"
+---
+
+# Angebot
+
+Hier kommt ein Überblick über Leistungen und Zielgruppen.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+============================================================
+FILE: ./content/de/angebot/coaching.md
+============================================================
+---
+title: "Coaching"
+---
+
+# Coaching
+
+Themen, Fokus, typische Anliegen.
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+============================================================
+FILE: ./content/de/angebot/supervision.md
+============================================================
+---
+title: "Supervision"
+---
+
+# Supervision
+
+Beschreibung, für wen, Ziele, Formate (Einzel/Team/Gruppe).
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+============================================================
+FILE: ./content/de/arbeitsweise/index.md
+============================================================
+---
+title: "Arbeitsweise"
+---
+
+# Arbeitsweise
+
+Haltung, Methoden, Ablauf einer Sitzung (kurz).
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+============================================================
+FILE: ./content/de/datenschutz/_index.md
+============================================================
+---
+title: "Datenschutz"
+translationKey: "datenschutz"
+---
+# Datenschutz
+...
+
+============================================================
+FILE: ./content/de/impressum/_index.md
+============================================================
+---
+title: "Impressum"
+translationKey: "impressum"
+---
+# Impressum
+...
+
+============================================================
+FILE: ./content/de/kontakt/index.md
+============================================================
+---
+title: "Kontakt"
+translationKey: "kontakt"
+---
+
+# Kontakt
+
+**E-Mail:** beispiel@gk.de 
+**Telefon:** 0151 04392822
+
+Optional: Kontaktformular (später).
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+
+============================================================
+FILE: ./content/de/ueber-mich/index.md
+============================================================
+---
+title: "Über mich"
+---
+
+# Über mich
+
+Kurzprofil / Werdegang / Qualifikationen.
+
+- Ausbildung / Studium
+- Schwerpunkte
+- Zielgruppen
+
+
+Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+
+
+
+============================================================
+FILE: ./content/en/_index.md
+============================================================
+---
+title: "Home"
+---
+Welcome 👋
+
+What is Lorem Ipsum?
+Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+
+Why do we use it?
+It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).
+
+
+Where does it come from?
+Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+
+============================================================
+FILE: ./content/en/ablauf/index.md
+============================================================
+---
+title: "Ablauf & Rahmen"
+---
+
+# Ablauf & Rahmen
+
+- Dauer
+- Ort / Online
+- Honorar
+- Kontaktaufnahme
+
+
+============================================================
+FILE: ./content/en/angebot/_index.md
+============================================================
+---
+title: "Services"
+translationKey: "angebot"
+---
+
+# Angebot
+
+Hier kommt ein Überblick über Leistungen und Zielgruppen.
+
+
+============================================================
+FILE: ./content/en/angebot/coaching.md
+============================================================
+---
+title: "Coaching"
+---
+
+# Coaching
+
+Themen, Fokus, typische Anliegen.
+
+
+============================================================
+FILE: ./content/en/angebot/supervision.md
+============================================================
+---
+title: "Supervision"
+---
+
+# Supervision
+
+Beschreibung, für wen, Ziele, Formate (Einzel/Team/Gruppe).
+
+
+============================================================
+FILE: ./content/en/arbeitsweise/index.md
+============================================================
+---
+title: "Arbeitsweise"
+---
+
+# Arbeitsweise
+
+Haltung, Methoden, Ablauf einer Sitzung (kurz).
+
+
+============================================================
+FILE: ./content/en/datenschutz/_index.md
+============================================================
+---
+title: "Privacy Policy"
+translationKey: "datenschutz"
+---
+# Privacy Policy
+...
+
+============================================================
+FILE: ./content/en/impressum/_index.md
+============================================================
+---
+title: "Legal Notice"
+translationKey: "impressum"
+---
+# Legal Notice
+...
+
+============================================================
+FILE: ./content/en/kontakt/index.md
+============================================================
+---
+title: "Contact"
+translationKey: "kontakt"
+---
+
+# Kontakt
+
+**E-Mail:** (eintragen)  
+**Telefon:** (eintragen)  
+
+Optional: Kontaktformular (später).
+
+
+============================================================
+FILE: ./content/en/ueber-mich/index.md
+============================================================
+---
+title: "Über mich"
+---
+
+# Über mich
+
+Kurzprofil / Werdegang / Qualifikationen.
+
+- Ausbildung / Studium
+- Schwerpunkte
+- Zielgruppen
+
+
+
+============================================================
+FILE: ./content/it/_index.md
+============================================================
+---
+title: "KatjaGK Supervision"
+description: "Supervision & Coaching"
+---
+# KatjaGK Supervision
+
+**Supervision, Coaching und Begleitung** – klar, wertschätzend, professionell.
+
+What is Lorem Ipsum?
+Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
+
+Why do we use it?
+It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like).
+
+
+Where does it come from?
+Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..", comes from a line in section 1.10.32.
+
+============================================================
+FILE: ./content/it/ablauf/index.md
+============================================================
+---
+title: "Ablauf & Rahmen"
+---
+
+# Ablauf & Rahmen
+
+- Dauer
+- Ort / Online
+- Honorar
+- Kontaktaufnahme
+
+
+============================================================
+FILE: ./content/it/angebot/_index.md
+============================================================
+---
+title: "Servizi"
+translationKey: "angebot"
+---
+
+# Angebot
+
+Hier kommt ein Überblick über Leistungen und Zielgruppen.
+
+
+============================================================
+FILE: ./content/it/angebot/coaching.md
+============================================================
+---
+title: "Coaching"
+---
+
+# Coaching
+
+Themen, Fokus, typische Anliegen.
+
+
+============================================================
+FILE: ./content/it/angebot/supervision.md
+============================================================
+---
+title: "Supervision"
+---
+
+# Supervision
+
+Beschreibung, für wen, Ziele, Formate (Einzel/Team/Gruppe).
+
+
+============================================================
+FILE: ./content/it/arbeitsweise/index.md
+============================================================
+---
+title: "Arbeitsweise"
+---
+
+# Arbeitsweise
+
+Haltung, Methoden, Ablauf einer Sitzung (kurz).
+
+
+============================================================
+FILE: ./content/it/datenschutz/_index.md
+============================================================
+---
+title: "Privacy"
+translationKey: "datenschutz"
+---
+# Privacy
+...
+
+============================================================
+FILE: ./content/it/impressum/_index.md
+============================================================
+---
+title: "Note legali"
+translationKey: "impressum"
+---
+# Note legali
+...
+
+============================================================
+FILE: ./content/it/kontakt/index.md
+============================================================
+---
+title: "Contatto"
+translationKey: "kontakt"
+---
+
+# Kontakt
+
+**E-Mail:** (eintragen)  
+**Telefon:** (eintragen)  
+
+Optional: Kontaktformular (später).
+
+
+============================================================
+FILE: ./content/it/ueber-mich/index.md
+============================================================
+---
+title: "Über mich"
+---
+
+# Über mich
+
+Kurzprofil / Werdegang / Qualifikationen.
+
+- Ausbildung / Studium
+- Schwerpunkte
+- Zielgruppen
+
+
+
+============================================================
+FILE: ./layouts/partials/footer.html
+============================================================
+<!-- OVERRIDE FOOTER ACTIVE -->
+<footer class="site-footer">
+  <div class="container px-5 py-5">
+    <div class="row g-5">
+
+      <!-- LINKS: Kontaktinfos -->
+      <div class="col-12 col-lg-7">
+        <h3 class="footer-name mb-2">{{ .Site.Title }}</h3>
+
+        {{ with .Site.Params.subtitle }}
+          <p class="footer-subtitle mb-4">{{ . }}</p>
+        {{ end }}
+
+        {{ with .Site.Params.footer.phone }}
+          <div class="mb-4">
+            <div class="footer-label">Telefon</div>
+            <a class="footer-link" href="tel:{{ . | replaceRE `[^0-9\+]` `` }}">{{ . }}</a>
+          </div>
+        {{ end }}
+
+        {{ with .Site.Params.footer.email }}
+          <div class="mb-4">
+            <div class="footer-label">Email-Adresse</div>
+            <a class="footer-link" href="mailto:{{ . }}">{{ . }}</a>
+          </div>
+        {{ end }}
+
+        {{ with .Site.Params.footer.addressLines }}
+          <div class="mb-0">
+            <div class="footer-label">Praxis</div>
+            <div class="footer-value">
+              {{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}
+            </div>
+          </div>
+        {{ end }}
+      </div>
+
+      <!-- RECHTS: Navigation -->
+      <div class="col-12 col-lg-5">
+        <h3 class="footer-nav-title mb-4">Navigation</h3>
+
+        <ul class="footer-nav-list">
+          {{ range .Site.Menus.main }}
+            <li><a class="footer-nav-link" href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ end }}
+
+          {{ with site.GetPage "impressum" }}
+            <li><a class="footer-nav-link" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{ end }}
+          {{ with site.GetPage "datenschutz" }}
+            <li><a class="footer-nav-link" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</footer>
+
+
+============================================================
+FILE: ./themes/Magnolia/layouts/_default/baseof.html
+============================================================
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}">
+  {{- partial "head.html" . -}}
+  <body class="site-bg">
+    <div class="site-viewport">
+      {{- partial "header.html" . -}}
+
+      <div id="content">
+        <main class="site-main p-3 p-lg-5">
+          {{- block "main" . }}{{- end }}
+        </main>
+      </div>
+
+      {{- partial "footer.html" . -}}
+    </div>
+  </body>
+</html>
+
+============================================================
+FILE: ./themes/Magnolia/layouts/_default/home.html
+============================================================
+{{- define "main" -}}
+
+<div class="container">
+  <section class="hero-card">
+    <img src="/img/picguitar.png" alt="Hero" class="hero-img">
+
+    <div class="hero-panel">
+      <h1 class="hero-title">KatjaGK Supervision</h1>
+
+      <p class="hero-subtitle">
+        <strong>Supervision, Coaching und Begleitung</strong> – klar, wertschätzend, professionell.
+      </p>
+
+      <div class="hero-actions">
+        <!-- REMOVE BUTTONS START -->
+<!--
+<div class="hero-actions d-grid gap-3 d-sm-flex justify-content-sm-center justify-content-lg-start">
+  <a class="btn btn-primary btn-lg px-5 py-3 fs-6 fw-bolder shadow-sm"
+     href="{{ .Site.Params.homepage.mainButtonRef }}">
+    {{ .Site.Params.homepage.mainButton }}
+  </a>
+
+  <a class="btn btn-secondary btn-lg px-5 py-3 fs-6 fw-bolder shadow-sm"
+     href="{{ .Site.Params.homepage.secondButtonRef }}">
+    {{ .Site.Params.homepage.secondButton }}
+  </a>
+</div>
+-->
+<!-- REMOVE BUTTONS END -->
+      </div>
+
+      <hr class="hero-divider">
+    </div>
+  </section>
+</div>
+
+{{- end -}}
+
+============================================================
+FILE: ./themes/Magnolia/layouts/_default/section.html
+============================================================
+{{- define "main" -}}
+
+<h1>{{.Title}}</h1>
+<hr />
+<div class="row g-3 mb-3">
+  {{range .Pages}} {{- partial "post-card.html" . -}} {{end}}
+</div>
+
+{{end}}
+
+
+============================================================
+FILE: ./themes/Magnolia/layouts/_default/single.html
+============================================================
+{{ define "main" }}
+<div class="container">
+  {{ with .Resources.GetMatch "images/featured*" }}
+  <h1>{{ $.Title }}</h1>
+  <img
+    class="rounded img-fluid shadow post-img mb-3"
+    src="{{ .RelPermalink }}"
+    alt="{{ $.Title }} post featured image"
+  />
+  {{ end }}
+
+  <div class="row g-2">
+    <!-- Tags -->
+    <div class="col-sm-12 col-lg-6 order-2 order-lg-1">
+      {{ range .GetTerms "tags" }}
+      <a
+        href="{{ .RelPermalink }}"
+        class="btn btn-sm btn-light border-primary mb-2"
+        >#{{ .Title }}</a
+      >
+      {{ end }}
+    </div>
+    <!-- Image attrib -->
+    <div
+      class="col-sm-12 col-lg-6 d-flex justify-content-lg-end order-1 order-lg-2"
+    >
+      <small class="text-muted"
+        >{{ .Params.imageAttribution | markdownify }}</small
+      >
+    </div>
+  </div>
+  <!-- Publish date -->
+  <div class="row g-2">
+    <small class="text-muted col"
+      >{{ .Date | time.Format "2 January , 2006" }}</small
+    >
+  </div>
+  <hr />
+  <!-- Content -->
+  <div class="row g-3 gx-lg-5">
+    <div class="col order-lg-first">{{ with .Content }}{{ . }}{{ end }}</div>
+    <!-- Table Of Contents -->
+    <div class="order-first order-lg-last col-12 col-lg-4">
+      {{ if in .TableOfContents "li" }}
+      <div class="border p-3 sticky-top toc">
+        <p>{{ .Site.Params.single.toc }}</p>
+
+        {{ .TableOfContents }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+
+  <!-- Related posts -->
+  {{ if .GetTerms "tags" }}
+
+  <hr />
+  <h4 class="text-center my-4">{{ .Site.Params.single.similarcontent }}</h4>
+
+  <div class="row g-3 mb-3">
+    {{ $pagesToRender:= slice }} {{ range .GetTerms "tags" }} {{ range first 4
+    .Pages }} {{ $pageToAppend := . }}
+    <!-- check whether the page is already in pagestorender  -->
+    {{ if in $pagesToRender $pageToAppend | not }} {{ if eq $pageToAppend $.Page
+    | not }} {{ $pagesToRender = $pagesToRender | append $pageToAppend }} {{ end
+    }} {{ end }} {{ end }} {{ end }} {{ range $pagesToRender }} {{ partial
+    "post-card" . }} {{ end }}
+  </div>
+  {{ end }}
+</div>
+{{ end }}
+
+
+============================================================
+FILE: ./themes/Magnolia/layouts/_default/taxonomy.html
+============================================================
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<hr />
+<div class="mb-3 g-3 col">
+  {{range .Pages}}
+  <a href="{{ .RelPermalink }}" class="btn btn-sm btn-light border-primary m-2"
+    >#{{ .Title }}</a
+  >
+  {{end}}
+</div>
+
+{{end}}
+
+
+============================================================
+FILE: ./themes/Magnolia/layouts/_default/term.html
+============================================================
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<hr />
+<div class="row g-3 mb-3">
+  {{range .Pages}} {{- partial "post-card.html" . -}} {{end}}
+</div>
+
+{{end}}
+
+
+============================================================
+FILE: ./themes/Magnolia/layouts/pages/404.html
+============================================================
+{{define "main"}}
+<div class="d-flex flex-column align-items-center py-5 my-5">
+  <h1 class="text-center display-3">{{.Site.Params.notfound.title}}</h1>
+  <a type="button" class="btn btn-primary mt-5 btn-lg" href="{{absLangURL ""}}">Home</a>
+</div>
+
+{{end}}
+
+
+============================================================
+FILE: ./themes/Magnolia/layouts/pages/contacts.html
+============================================================
+{{ define "main"}}
+
+<div class="mx-xl-5 px-xl-5">
+  <div class="text-center mt-5">
+    <h1 class="mb-4 display-2">{{.Site.Params.contacts.title}}</h1>
+  </div>
+
+  <div class="row justify-content-center">
+    <h5 class="text-center mb-2">
+      {{.Site.Params.contacts.formCallToAction }}
+    </h5>
+
+    <div class="col-lg-8 mb-3">
+      <div class="card mx-auto p-1 p-md-4 bg-light shadow-sm">
+        <div class="card-body bg-light">
+          <div class="container">
+            <form
+              id="contact-form"
+              role="form"
+              action="{{ .Site.Params.contacts.form.formspreeLink}}"
+              method="POST"
+            >
+              <div class="controls">
+                <div class="row">
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="form_name"
+                        >{{.Site.Params.contacts.form.firstname}}</label
+                      >
+                      <input
+                        id="form_name"
+                        type="text"
+                        name="name"
+                        class="form-control"
+                        placeholder="{{.Site.Params.contacts.form.firstname}}"
+                        required="required"
+                        data-error="{{.Site.Params.contacts.form.firstname}}"
+                      />
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-group">
+                      <label for="form_lastname"
+                        >{{.Site.Params.contacts.form.lastname}}</label
+                      >
+                      <input
+                        id="form_lastname"
+                        type="text"
+                        name="surname"
+                        class="form-control"
+                        placeholder="{{.Site.Params.contacts.form.lastname}}"
+                        required="required"
+                        data-error="{{.Site.Params.contacts.form.lastname}}"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label for="form_email"
+                        >{{.Site.Params.contacts.form.email}}</label
+                      >
+                      <input
+                        id="form_email"
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        placeholder="{{.Site.Params.contacts.form.email}}"
+                        required="required"
+                        data-error="{{.Site.Params.contacts.form.email}}"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label for="form_phone"
+                        >{{.Site.Params.contacts.form.phone}}</label
+                      >
+                      <input
+                        id="form_phone"
+                        type="tel"
+                        name="phone-number"
+                        class="form-control"
+                        placeholder="{{.Site.Params.contacts.form.phone}}"
+                        required="required"
+                        data-error="{{.Site.Params.contacts.form.phone}}"
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-12 mb-3">
+                    <div class="form-group">
+                      <label for="form_message"
+                        >{{.Site.Params.contacts.form.inquiry}}</label
+                      >
+                      <textarea
+                        id="form_message"
+                        name="inquiry"
+                        class="form-control"
+                        placeholder="{{.Site.Params.contacts.form.inquiry}}"
+                        rows="4"
+                        required="required"
+                        data-error="{{.Site.Params.contacts.form.inquiry}}"
+                      ></textarea>
+                    </div>
+                  </div>
+                  <div class="col-md-12 mb-3">
+                    <input
+                      type="checkbox"
+                      class="form-check-input"
+                      id="exampleCheck1"
+                    />
+                    <label class="form-check-label" for="exampleCheck1"
+                      >{{.Site.Params.contacts.form.checkbox}}</label
+                    >
+                  </div>
+
+                  <div class="col-md-12">
+                    <input
+                      type="submit"
+                      class="btn btn-primary btn-send pt-2 btn-block"
+                      value="{{.Site.Params.contacts.form.submitBtn}}"
+                    />
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end-form -->
+    {{ if .Site.Params.schedules.enabledContacts}}
+    <div class="col-lg-4 mb-3">
+      <div class="card h-100 p-4 shadow-sm">
+        <div class="card-body text-center d-flex align-items-around">
+          <div class="row">
+            <div class="col-12">
+              <i class="display-4 bi-clock text-muted"></i>
+              <h5 class="text-muted border-bottom border-3">
+                {{.Site.Params.schedules.title}}
+              </h5>
+            </div>
+            <div
+              class="col-12 d-flex flex-wrap justify-content-center flex-row d-lg-block"
+            >
+              {{range .Site.Params.schedules.days}} {{if . }}
+              <p class="mx-2 text-muted text-nowrap">{{.}}</p>
+              {{end}} {{end}}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {{end}}
+  </div>
+
+  {{ if .Site.Params.socials.enabled }}
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <p class="text-center text-muted mb-4">
+        {{.Site.Params.contacts.socialCallToAction}}
+      </p>
+    </div>
+  </div>
+  <div class="row justify-content-around">
+    {{ range .Site.Params.socials.link }}
+    <div class="col-4 mb-4 d-flex justify-content-center">
+      <a href="{{ .link }}">
+        <i class="display-2 bi-{{ .name }} "></i>
+      </a>
+    </div>
+    {{ end}}
+  </div>
+  {{ end }}
+</div>
+{{ end }}
+
+
+============================================================
+FILE: ./themes/Magnolia/layouts/pages/office.html
+============================================================
+{{ define "main"}}
+
+<!-- grid -->
+<section class="grid">
+  <div class="row justify-content-between">
+    <div class="col-md-6 my-3">
+      <div class="d-flex flex-column h-100 justify-content-center">
+        <h1 class="display-2">{{.Site.Params.office.title}}</h1>
+        <p>{{.Site.Params.office.description}}</p>
+        <a
+          class="btn btn-primary btn-lg px-5 py-3 me-sm-3 fs-6 fw-bolder shadow-sm"
+          href="{{.Site.Params.office.buttonLink}}"
+          target="_blank"
+          >{{ .Site.Params.office.buttonText }}</a
+        >
+      </div>
+    </div>
+
+    <div class="col-md-6 my-3 gallery">
+      {{ with .Resources.GetMatch "office*" }}
+      <img class="rounded shadow" src="{{.RelPermalink}}" alt="" />
+      {{end}}
+    </div>
+    <div class="col-12 my-3 d-none d-md-block">
+      <anchor></anchor>
+      <iframe
+        class="rounded border border-3 border-light shadow"
+        src="{{.Site.Params.office.mapLink}}"
+        width="100%"
+        height="300px"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
+  <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-4">
+    <!-- button -->
+    <a
+      class="btn btn-primary btn-lg px-5 py-3 fs-6 fw-bolder shadow-sm"
+      href="{{absLangURL ""}}{{ .Site.Params.homepage.mainButtonRef }}"
+      >{{ .Site.Params.homepage.mainButton }}</a
+    >
+  </div>
+</section>
+<!-- end-grid -->
+{{ end}}
+
+
+============================================================
+FILE: ./themes/Magnolia/layouts/pages/services.html
+============================================================
+{{ define "main" }}
+<!-- Service 1 - Bootstrap Brain Component -->
+<section class="py-5 py-xl-8">
+  <div class="container">
+    <div class="row justify-content-md-center">
+      <div class="col-12 col-md-10 col-lg-8 col-xl-7 col-xxl-6">
+        <h2 class="mb-4 display-5 text-center">
+          {{.Site.Params.services.title}}
+        </h2>
+        <p class="text-muted mb-5 text-justify">
+          {{.Site.Params.services.description}}
+        </p>
+        <hr class="w-50 mx-auto mb-5 mb-xl-9 border-dark-subtle" />
+      </div>
+    </div>
+  </div>
+  <div class="container overflow-hidden">
+    <div class="row gy-5 justify-content-center">
+      {{range $index, $element := .Site.Params.services.list}}
+      <div class="col-sm-12 col-md-6 col-xl-4">
+        <div class="text-center px-xl-2">
+          <i
+            class="bi bi-check-circle-fill text-primary mb-4"
+            style="font-size: 36px"
+          ></i>
+          <h5 class="m-2">{{.title}}</h5>
+          <p class="m-0 text-muted">{{.description}}</p>
+        </div>
+      </div>
+      {{end}}
+    </div>
+  </div>
+
+  <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-5">
+    <!-- button -->
+    <!-- <a
+      class="btn btn-primary btn-lg mt-4 px-5 py-3 fs-6 fw-bolder shadow-sm"
+      href="{{absLangURL ""}}{{ .Site.Params.homepage.mainButtonRef }}"
+      >{{ .Site.Params.homepage.mainButton }}</a
+    > -->
+  </div>
+</section>
+{{ end}}
+
+
+============================================================
+FILE: ./themes/Magnolia/layouts/partials/footer.html
+============================================================
+<footer class="site-footer">
+  <!-- Optional: Social bar / top strip kannst du lassen oder entfernen -->
+  <section class="site-footer-main">
+    <div class="container px-5">
+      <div class="row g-5 footer-grid">
+        <!-- LINKS: Kontaktinfos -->
+        <div class="col-12 col-lg-6 footer-col footer-col-left">
+          <h3 class="footer-brand-title">{{ .Site.Title }}</h3>
+          <p class="footer-brand-subtitle">{{ .Site.Params.subtitle }}</p>
+
+          <div class="footer-contact">
+            {{ with .Site.Params.footer.contacts }}
+              {{ if .enabled }}
+                <h4 class="footer-block-title">{{ .heading }}</h4>
+                <p class="footer-text">{{ .address }}</p>
+                <p class="footer-text"><a class="footer-link" href="mailto:{{ .mail }}">{{ .mail }}</a></p>
+                {{ with .mail2 }}
+                  <p class="footer-text"><a class="footer-link" href="mailto:{{ . }}">{{ . }}</a></p>
+                {{ end }}
+                <p class="footer-text"><a class="footer-link" href="tel:{{ .phone }}">{{ .phone }}</a></p>
+              {{ end }}
+            {{ end }}
+          </div>
+        </div>
+
+        <!-- RECHTS: Navigation -->
+        <div class="col-12 col-lg-6 footer-col footer-col-right">
+          <h4 class="footer-block-title">
+            {{ .Site.Params.footer.navigate.heading | default "Navigation" }}
+          </h4>
+
+          <ul class="footer-nav-list">
+            {{ range .Site.Menus.main }}
+              <li><a class="footer-link" href="{{ .URL }}">{{ .Name }}</a></li>
+            {{ end }}
+
+            <!-- optional: Impressum/Datenschutz hard rein, falls NICHT im Menü -->
+            {{ with site.GetPage "impressum" }}
+              <li><a class="footer-link" href="{{ .RelPermalink }}">Impressum</a></li>
+            {{ end }}
+            {{ with site.GetPage "datenschutz" }}
+              <li><a class="footer-link" href="{{ .RelPermalink }}">Datenschutz</a></li>
+            {{ end }}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="site-footer-credit">
+    <div class="container px-5">
+      <div class="footer-credit-inner">
+        {{ .Site.Copyright | markdownify }}
+      </div>
+    </div>
+  </div>
+</footer>
+
+============================================================
+FILE: ./themes/Magnolia/layouts/partials/head.html
+============================================================
+<head>
+  {{ if .IsHome }}
+    <title>
+      {{ .Page.Title }}
+      {{ .Site.Title }}
+      {{ .Site.Params.subtitle }}
+    </title>
+  {{ else }}
+    <title>
+      {{ .Page.Title }} |
+      {{ .Site.Title }}
+      {{ .Site.Params.subtitle }}
+    </title>
+  {{ end }}
+  <meta charset="utf-8" />
+  <meta
+    name="description"
+    {{ if.Page.Description }}
+      content="{{ .Page.Description }}"
+    {{ else }}
+      content="{{ .Page.Summary }}"
+    {{ end }}
+  />
+
+  <meta name="dc.relation" content="{{ .Site.BaseURL }}" />
+
+  <meta name="robots" content="index,follow" />
+  
+
+
+  <!-- Google / Search Engine Tags -->
+  <meta
+    itemprop="name"
+    content="{{ .Page.Title }} {{ .Site.Title }} {{ .Site.Params.subtitle }}"
+  />
+  <meta
+    itemprop="description"
+    {{ if.Page.Description }}
+      content="{{ .Page.Description }}"
+    {{ else }}
+      content="{{ .Page.Summary }}"
+    {{ end }}
+  />
+
+  {{/* Image */}}
+  {{ with .Resources.GetMatch "images/featured.*" }}
+    <meta itemprop="image" content="{{ . }}" />
+  {{ else }}
+    <meta
+      itemprop="image"
+      content="{{ resources.GetMatch "img/meta-image.*" | absURL }}"
+    />
+  {{ end }}
+
+
+  <!-- Facebook Meta Tags -->
+  <meta property="og:url" content="{{ .Permalink }}" />
+  <meta property="og:type" content="website" />
+  <meta
+    property="og:title"
+    content="{{ .Page.Title }} {{ .Site.Title }} {{ .Site.Params.subtitle }}"
+  />
+  <meta
+    property="og:description"
+    {{ if.Page.Description }}
+      content="{{ .Page.Description }}"
+    {{ else }}
+      content="{{ .Page.Summary }}"
+    {{ end }}
+  />
+  {{ with .Resources.GetMatch "images/featured.*" }}
+    <meta property="og:image" content="{{ . }}" />
+  {{ else }}
+    <meta
+      property="og:image"
+      content="{{ resources.GetMatch "img/meta-image.*" | absURL }}"
+    />
+  {{ end }}
+
+
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="twitter:title"
+    content="{{ .Page.Title }} {{ .Site.Title }} {{ .Site.Params.subtitle }}"
+  />
+  <meta
+    name="twitter:description"
+    {{ if.Page.Description }}
+      content="{{ .Page.Description }}"
+    {{ else }}
+      content="{{ .Page.Summary }}"
+    {{ end }}
+  />
+  {{ with .Resources.GetMatch "images/featured.*" }}
+    <meta name="twitter:image" content="{{ . }}" />
+  {{ else }}
+    <meta
+      name="twitter:image"
+      content="{{ resources.GetMatch "img/meta-image.*" | absURL }}"
+    />
+  {{ end }}
+
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+  <meta name="theme-color" content="#1A94D2" />
+
+  {{/* This adds bootstrap CSS */}}
+  {{ $options := (dict "targetPath" "css/styles.css" "outputStyle" "compressed") }}
+  {{ $style := resources.Get "/scss/main.scss" | toCSS $options | minify }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}" media="screen" />
+
+  {{/* Favicon */}}
+  {{ with resources.GetMatch "img/favicon.*" }}
+  <link
+    rel="shortcut icon"
+    type="image/x-icon"
+    href="{{.RelPermalink}}"
+  />
+  {{end}}
+  
+  <!-- Google Analytics -->
+  {{ template "_internal/google_analytics.html" . }}
+</head>
+
+
+============================================================
+FILE: ./themes/Magnolia/layouts/partials/header.html
+============================================================
+<!-- Navigation-->
+<header class="shadow-sm sticky-lg-top" style="z-index: 10000;">
+  <nav class="navbar navbar-expand-lg navbar-light py-2">
+    <div class="container px-5">
+      <a class="navbar-brand" href="{{ absLangURL "" }}" >
+        <span class="fw-bolder">
+            {{ .Site.Title}} <br />
+              <span class="fw-light text-muted">
+                {{ with .Site.Language.Params.subtitle }}{{ . }}{{ end }}</span>
+        </span>
+      </a>
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+  <span class="navbar-toggler-icon"><span></span></span>
+</button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul
+          class="navbar-nav align-items-center ms-auto mb-2 mb-lg-0 fw-bolder"
+        >
+          {{- range .Site.Menus.main }}
+          <li class="nav-item">
+            <a class="nav-link nav-menu text-nowrap" href="{{ .URL }}">{{.Name}}</a>
+          </li>
+          {{ end }}
+          <li class="vr ms-1 d-none d-lg-block"></li>
+          {{ if hugo.IsMultilingual }}
+            <li class="vr ms-1 d-none d-lg-block"></li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link nav-trad dropdown-toggle d-flex align-items-center justify-content-center"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <i class="bi bi-globe me-1"></i>
+                {{ .Site.Language.LanguageName }}
+              </a>
+
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                {{ $cur := .Lang }}
+                {{ range .AllTranslations }}
+                  {{ if ne .Lang $cur }}
+                    <a class="dropdown-item nav-item nav-link nav-trad text-center" href="{{ .RelPermalink }}">
+                      {{ .Site.Language.LanguageName }}
+                    </a>
+                  {{ end }}
+                {{ end }}
+              </div>
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+    </div>
+  </nav>
+  
+</header>
+
+
+============================================================
+FILE: ./themes/Magnolia/layouts/partials/post-card.html
+============================================================
+<!-- Takes a page and returns it as a card -->
+
+  <div class="col-12 col-md-6 ">
+    <div class="card p-0 bg-secondary shadow-sm border-none h-100" >
+        <div class="row h-100" >
+          {{ with .Resources.GetMatch "images/featured*" }}
+          <div class="col-4 h-100 ">
+            <div class="position-relative h-100">
+              <img
+              class="card-img h-100 w-100 object-fit-cover "
+              src="{{ .RelPermalink }}"
+              alt="post image (replace in `content` or remove it)"
+            />
+            <div class="h-100 w-100 position-absolute top-0 left-0 dark-overlay bg-dark"></div>
+            </div>
+              
+          </div>
+          {{end}}
+          <div class="col h-100">
+            <div class="card-body h-100 d-flex flex-column  justify-content-between">
+              <div>
+                <h5 class="card-title">
+                  <a href="{{.RelPermalink}}">{{.Title}}</a>
+                  
+                </h5>
+                <p class="card-text my-0"><small class="text-body-secondary">{{.Date | time.Format "2 January , 2006"}}</small></p>
+                {{with .GetTerms "tags"}}
+                {{range first 3 .}}
+                <a href="{{.RelPermalink}}" class="btn btn-sm btn-secondary border-primary mb-2">{{.Title}}</a>
+                {{end}}
+                {{end}}
+              </div>
+              <div class="card-text d-none d-lg-block">{{.Summary | plainify}}</div>
+              <div>
+                <p class="card-text"></p>
+                <small class="">{{.ReadingTime}} minutes read</small>
+              </p>
+              <a href="{{.RelPermalink}}" class="btn btn-primary">Read More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>    
+</div>
+
+
+============================================================
+FILE: ./themes/Magnolia/layouts/robots.txt
+============================================================
+User-agent: *
+{{ range .Site.Languages }}
+Disallow: /{{ . }}/404
+{{end}}
+Sitemap: {{$.Site.BaseURL}}/sitemap.xml
+
+# Block all known AI crawlers and assistants
+# from using content for training AI models.
+# Source: https://robotstxt.com/ai
+{{ if .Site.Params.robots.blockAIcrawlers }}
+User-Agent: GPTBot
+User-Agent: ClaudeBot
+User-Agent: Claude-Web
+User-Agent: CCBot
+User-Agent: Googlebot-Extended
+User-Agent: Applebot-Extended
+User-Agent: Facebookbot
+User-Agent: Meta-ExternalAgent
+User-Agent: Meta-ExternalFetcher
+User-Agent: diffbot
+User-Agent: PerplexityBot
+User-Agent: Omgili
+User-Agent: Omgilibot
+User-Agent: webzio-extended
+User-Agent: ImagesiftBot
+User-Agent: Bytespider
+User-Agent: Amazonbot
+User-Agent: Youbot
+User-Agent: SemrushBot-OCOB
+User-Agent: Petalbot
+User-Agent: VelenPublicWebCrawler
+User-Agent: TurnitinBot
+User-Agent: Timpibot
+User-Agent: OAI-SearchBot
+User-Agent: ICC-Crawler
+User-Agent: AI2Bot
+User-Agent: AI2Bot-Dolma
+User-Agent: DataForSeoBot
+User-Agent: AwarioBot
+User-Agent: AwarioSmartBot
+User-Agent: AwarioRssBot
+User-Agent: Google-CloudVertexBot
+User-Agent: PanguBot
+User-Agent: Kangaroo Bot
+User-Agent: Sentibot
+User-Agent: img2dataset
+User-Agent: Meltwater
+User-Agent: Seekr
+User-Agent: peer39_crawler
+User-Agent: cohere-ai
+User-Agent: cohere-training-data-crawler
+User-Agent: DuckAssistBot
+User-Agent: Scrapy
+Disallow: /
+DisallowAITraining: /
+
+User-Agent: *
+DisallowAITraining: /
+{{ end }}
+
+
+

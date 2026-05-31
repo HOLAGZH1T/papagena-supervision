@@ -1,0 +1,27 @@
+{{- define "main" -}}
+
+<section class="home-page">
+  <div class="container px-5 py-5">
+
+    <header class="home-header mb-5">
+      <h1>{{ .Title }}</h1>
+    </header>
+
+    <div class="home-hero-grid">
+
+      <div class="home-image-card">
+        <img src="/img/picguitar.png" alt="{{ .Title }}">
+      </div>
+
+      <div class="home-text-card">
+        <div class="home-content">
+          {{ .Content }}
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+{{- end -}}

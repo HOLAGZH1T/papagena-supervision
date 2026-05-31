@@ -1,0 +1,58 @@
+disabled = false
+languageCode = "de-DE"
+languageName = "Deutsch"
+contentDir = "content/de"
+weight = 1
+title = "KatjaGK Supervision"
+
+[params]
+subtitle = "Supervision & Coaching"
+
+[[menu.main]]
+name = "Start"
+url = "/"
+weight = 1
+
+[[menu.main]]
+name = "Über mich"
+url = "/ueber-mich/"
+weight = 2
+
+[[menu.main]]
+name = "Angebot"
+url = "/angebot/"
+weight = 3
+
+[[menu.main]]
+name = "Arbeitsweise"
+url = "/arbeitsweise/"
+weight = 4
+
+[[menu.main]]
+name = "Ablauf"
+url = "/ablauf/"
+weight = 5
+
+[[menu.main]]
+name = "Kontakt"
+url = "/kontakt/"
+weight = 6
+
+[[menu.main]]
+name = "Impressum"
+url = "/impressum/"
+weight = 90
+
+[[menu.main]]
+name = "Datenschutz"
+url = "/datenschutz/"
+weight = 91
+
+[params.footer]
+  contactName = "KatjaGK Supervision"
+  contactSubtitle = "Supervision & Coaching"
+  phone = "0151 40316908"
+  email = "info@domain.de"
+  addressTitle = "Praxis"
+  addressLines = ["Straße 1", "64293 Darmstadt"]
+  creditLine = "Webdesign: …"

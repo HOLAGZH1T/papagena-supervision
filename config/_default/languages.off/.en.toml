@@ -1,0 +1,59 @@
+disabled = false
+languageCode = "en-US"
+languageName = "English"
+weight = 2
+contentDir = "content/en"
+
+title = "KatjaGK Supervision"
+
+[params]
+subtitle = "Supervision & Coaching"
+
+[[menu.main]]
+name = "Home"
+url = "/en/"
+weight = 1
+
+[[menu.main]]
+name = "About"
+url = "/en/ueber-mich/"
+weight = 2
+
+[[menu.main]]
+name = "Services"
+url = "/en/angebot/"
+weight = 3
+
+[[menu.main]]
+name = "Approach"
+url = "/en/arbeitsweise/"
+weight = 4
+
+[[menu.main]]
+name = "Process"
+url = "/en/ablauf/"
+weight = 5
+
+[[menu.main]]
+name = "Contact"
+url = "/en/kontakt/"
+weight = 6
+
+[[menu.main]]
+name = "Legal Notice"
+url = "/en/impressum/"
+weight = 90
+
+[[menu.main]]
+name = "Privacy Policy"
+url = "/en/datenschutz/"
+weight = 91
+
+[params.footer]
+  contactName = "KatjaGK Supervision"
+  contactSubtitle = "Supervision & Coaching" # <- DE hat das bei dir offenbar manchmal nicht
+  phone = "0151 40316908"
+  email = "info@domain.de"
+  addressTitle = "Praxis"
+  addressLines = ["Straße 1", "64293 Darmstadt"]
+  creditLine = "Webdesign: …"

@@ -1,25 +1,24 @@
-# Hugo build output
-/public/
-/resources/_gen/
-
-# OS files
+# macOS
 .DS_Store
 
-# Editor files
-.vscode/
-.idea/
+# Hugo build output / cache
+public/
+resources/
+resources/_gen/
+
+# Node / frontend dependencies
+node_modules/
+
+# Project dumps / backups
+PROJECT_DUMP.txt
+_disabled/
+*.bak
+*.bak-*
+*.backup
+config/_default/languages.off/
 
 # Environment / secrets
 .env
 .env.*
 *.key
 *.pem
-
-# Logs
-*.log
-
-.hugo_build.lock
-resources/
-public/
-.prettierrc
-PROJECT_DUMP.txt

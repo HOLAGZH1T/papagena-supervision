@@ -1,5 +1,5 @@
 baseURL = "http://localhost:1313/"
-title = "KatjaGK Supervision"
+title = "Papagena - Supervision"
 theme = "Magnolia"
 
 defaultContentLanguage = "de"
@@ -44,13 +44,13 @@ disableKinds = ["taxonomy", "term"]
     languageName = "Deutsch"
     weight = 1
     contentDir = "content/de"
-    title = "KatjaGK Supervision"
+    title = "Papagena - Supervision"
 
     [languages.de.params]
       subtitle = "Supervision & Coaching"
 
       [languages.de.params.footer]
-        contactName = "KatjaGK Supervision"
+        contactName = "Papagena - Supervision"
         contactSubtitle = "Supervision & Coaching"
         phone = "0151 40316908"
         email = "info@domain.de"
@@ -108,13 +108,13 @@ disableKinds = ["taxonomy", "term"]
     languageName = "English"
     weight = 2
     contentDir = "content/en"
-    title = "KatjaGK Supervision"
+    title = "Papagena - Supervision"
 
     [languages.en.params]
       subtitle = "Supervision & Coaching"
 
       [languages.en.params.footer]
-        contactName = "KatjaGK Supervision"
+        contactName = "Papagena - Supervision"
         contactSubtitle = "Supervision & Coaching"
         phone = "0151 40316908"
         email = "info@domain.de"
@@ -172,13 +172,13 @@ disableKinds = ["taxonomy", "term"]
     languageName = "Italiano"
     weight = 3
     contentDir = "content/it"
-    title = "KatjaGK Supervision"
+    title = "Papagena - Supervision"
 
     [languages.it.params]
       subtitle = "Supervisione & Coaching"
 
       [languages.it.params.footer]
-        contactName = "KatjaGK Supervision"
+        contactName = "Papagena - Supervision"
         contactSubtitle = "Supervisione & Coaching"
         phone = "0151 40316908"
         email = "info@domain.de"

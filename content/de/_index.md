@@ -1,8 +1,8 @@
 ---
-title: "KatjaGK Supervision"
+title: "Papagena - Supervision"
 description: "Supervision & Coaching"
 ---
-# KatjaGK Supervision
+# Papagena - Supervision
 
 **Supervision, Coaching und Begleitung** – klar, wertschätzend, professionell.
 

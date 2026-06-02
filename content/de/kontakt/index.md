@@ -5,8 +5,8 @@ translationKey: "kontakt"
 
 # Kontakt
 
-**E-Mail:** beispiel@gk.de 
-**Telefon:** 0151 04392822
+**E-Mail:** beispiel@ps.de 
+**Telefon:** 0151 ********
 
 Optional: Kontaktformular (später).
 

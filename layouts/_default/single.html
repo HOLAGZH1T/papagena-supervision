@@ -1,7 +1,9 @@
-{{- define "main" -}}
-  <div class="container px-5">
-    <div class="page-content">
+{{ define "main" }}
+  <div class="container px-5 page-content">
+    <h1 class="page-title">{{ .Title }}</h1>
+
+    <div class="page-body">
       {{ .Content }}
     </div>
   </div>
-{{- end -}}
+{{ end }}

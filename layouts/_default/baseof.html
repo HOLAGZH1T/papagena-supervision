@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}">
+  {{- partial "head.html" . -}}
+  <body class="site-bg">
+    <div class="site-viewport">
+      {{- partial "header.html" . -}}
+
+      <div id="content">
+        <main class="site-main p-3 p-lg-5">
+          {{- block "main" . }}{{- end }}
+        </main>
+      </div>
+
+      {{- partial "footer.html" . -}}
+    </div>
+
+    <!-- Bootstrap Bundle: EXACTLY ONCE -->
+    <script src="{{ "js/bootstrap.bundle.min.js" | relURL }}" defer></script>
+  </body>
+</html>

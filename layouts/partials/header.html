@@ -1,0 +1,68 @@
+<header class="shadow-sm sticky-lg-top" style="z-index: 10000;">
+  <nav class="navbar navbar-expand-xxl navbar-light py-2">
+    <div class="container px-5">
+
+      <a class="navbar-brand" href="{{ absLangURL "" }}">
+        <span class="fw-bolder">
+          {{ .Site.Title }}<br>
+          <span class="fw-light text-muted">
+            {{ .Site.Params.subtitle | default "Supervision & Coaching" }}
+          </span>
+        </span>
+      </a>
+
+      <button class="navbar-toggler collapsed"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"><span></span></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav align-items-xxl-center ms-auto mb-2 mb-xxl-0 fw-bolder">
+
+          {{ range .Site.Menus.main }}
+            <li class="nav-item">
+              <a class="nav-link nav-menu text-nowrap" href="{{ .URL }}">
+                {{ .Name }}
+              </a>
+            </li>
+          {{ end }}
+
+          {{ if hugo.IsMultilingual }}
+            <li class="vr ms-1 d-none d-xxl-block"></li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link nav-trad dropdown-toggle d-flex align-items-center justify-content-center"
+                href="#"
+                id="navbarDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false">
+                <i class="bi bi-globe me-1"></i>
+                {{ .Site.Language.LanguageName }}
+              </a>
+
+              <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                {{ $currentLang := .Lang }}
+                {{ range .AllTranslations }}
+                  {{ if ne .Lang $currentLang }}
+                    <a class="dropdown-item nav-link nav-trad text-center" href="{{ .RelPermalink }}">
+                      {{ .Site.Language.LanguageName }}
+                    </a>
+                  {{ end }}
+                {{ end }}
+              </div>
+            </li>
+          {{ end }}
+
+        </ul>
+      </div>
+
+    </div>
+  </nav>
+</header>

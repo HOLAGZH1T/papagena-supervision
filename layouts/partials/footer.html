@@ -1,58 +1,70 @@
-<!-- OVERRIDE FOOTER ACTIVE -->
 <footer class="site-footer">
   <div class="container px-5 py-5">
-    <div class="row g-5">
+    <div class="row g-5 align-items-start">
 
       <!-- LINKS: Kontaktinfos -->
-      <div class="col-12 col-lg-7">
-        <h3 class="footer-name mb-2">{{ .Site.Title }}</h3>
+      <div class="col-12 col-lg-7 footer-col">
+        <h3 class="footer-name mb-2">
+          {{ .Site.Params.footer.contactName | default .Site.Title }}
+        </h3>
 
-        {{ with .Site.Params.subtitle }}
-          <p class="footer-subtitle mb-4">{{ . }}</p>
-        {{ end }}
+        <p class="footer-subtitle mb-4">
+          {{ .Site.Params.footer.contactSubtitle | default .Site.Params.subtitle | default "Supervision & Coaching" }}
+        </p>
 
-        {{ with .Site.Params.footer.phone }}
-          <div class="mb-4">
-            <div class="footer-label">Telefon</div>
-            <a class="footer-link" href="tel:{{ . | replaceRE `[^0-9\+]` `` }}">{{ . }}</a>
+        <div class="mb-4">
+          <div class="footer-label">Telefon</div>
+          {{ $phone := .Site.Params.footer.phone | default "0151 40316908" }}
+          <a class="footer-link" href="tel:{{ $phone | replaceRE `[^0-9\+]` `` }}">
+            {{ $phone }}
+          </a>
+        </div>
+
+        <div class="mb-4">
+          <div class="footer-label">E-Mail</div>
+          {{ $email := .Site.Params.footer.email | default "info@domain.de" }}
+          <a class="footer-link" href="mailto:{{ $email }}">
+            {{ $email }}
+          </a>
+        </div>
+
+        <div class="mb-0">
+          <div class="footer-label">
+            {{ .Site.Params.footer.addressTitle | default "Praxis" }}
           </div>
-        {{ end }}
 
-        {{ with .Site.Params.footer.email }}
-          <div class="mb-4">
-            <div class="footer-label">Email-Adresse</div>
-            <a class="footer-link" href="mailto:{{ . }}">{{ . }}</a>
+          <div class="footer-value">
+            {{ $addr := .Site.Params.footer.addressLines | default (slice "Straße 1" "64293 Darmstadt") }}
+            {{ range $i, $line := $addr }}
+              {{ if $i }}<br>{{ end }}{{ $line }}
+            {{ end }}
           </div>
-        {{ end }}
-
-        {{ with .Site.Params.footer.addressLines }}
-          <div class="mb-0">
-            <div class="footer-label">Praxis</div>
-            <div class="footer-value">
-              {{ range $i, $line := . }}{{ if $i }}<br>{{ end }}{{ $line }}{{ end }}
-            </div>
-          </div>
-        {{ end }}
+        </div>
       </div>
 
       <!-- RECHTS: Navigation -->
-      <div class="col-12 col-lg-5">
+      <div class="col-12 col-lg-5 footer-col">
         <h3 class="footer-nav-title mb-4">Navigation</h3>
 
         <ul class="footer-nav-list">
           {{ range .Site.Menus.main }}
-            <li><a class="footer-nav-link" href="{{ .URL }}">{{ .Name }}</a></li>
-          {{ end }}
-
-          {{ with site.GetPage "impressum" }}
-            <li><a class="footer-nav-link" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-          {{ end }}
-          {{ with site.GetPage "datenschutz" }}
-            <li><a class="footer-nav-link" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            <li>
+              <a class="footer-nav-link" href="{{ .URL }}">
+                {{ .Name }}
+              </a>
+            </li>
           {{ end }}
         </ul>
       </div>
 
     </div>
   </div>
+
+  {{ with .Site.Params.footer.creditLine }}
+    <div class="site-footer-credit">
+      <div class="container px-5 py-3">
+        <small>{{ . | safeHTML }}</small>
+      </div>
+    </div>
+  {{ end }}
 </footer>

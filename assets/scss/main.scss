@@ -30,12 +30,12 @@
 /* REDEFINE REQUIRED VARIABLES */
 
 /* body color and background */
-$body-bg: #f7eee8;  // heller als #e8d6cb (Beispiel)
-$body-color: #0f1108;
+$body-bg: #dfe9d3;
+$body-color: #263020;
 
 /* palette */
-$primary: #73003c;
-$secondary: #e0dedc;
+$primary: #6f8f45;
+$secondary: #f2f6ed;
 $dark: $body-color;
 $light: $body-bg;
 $input-bg: tint-color($light, 15%);

@@ -1,15 +1,23 @@
 ---
 title: "Über mich"
+translationKey: "ueber-mich"
 ---
 
-# Über mich
+Hier entsteht ein persönlicher Einblick in meinen beruflichen Weg, meine Qualifikationen und meine Haltung.
 
-Kurzprofil / Werdegang / Qualifikationen.
+Ein persönliches Foto wird später an dieser Stelle ergänzt.
 
-- Ausbildung / Studium
-- Schwerpunkte
-- Zielgruppen
+{{< page-image
+  src="/img/doors.jpeg"
+  alt="Geöffnete Türen als Symbol für Entwicklung und Veränderung"
+>}}
 
+## Qualifikationen und Schwerpunkte
 
-Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.
+- Ausbildung und Studium
+- berufliche Erfahrungen
+- Supervision
+- Musiktherapie
+- Beratung und Begleitung
 
+Die ausführlichen Angaben werden ergänzt, sobald die endgültigen Texte und persönlichen Fotos vorliegen.

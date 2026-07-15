@@ -26,7 +26,10 @@
 
           {{ range .Site.Menus.main }}
             <li class="nav-item">
-              <a class="nav-link nav-menu text-nowrap" href="{{ .URL }}">
+              <a
+                class="nav-link nav-menu text-nowrap"
+                href="{{ .URL }}"
+                {{ if strings.HasPrefix .URL "http" }}target="_blank" rel="noopener noreferrer"{{ end }}>
                 {{ .Name }}
               </a>
             </li>

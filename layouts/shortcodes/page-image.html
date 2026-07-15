@@ -1,0 +1,17 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default .Page.Title -}}
+{{- $caption := .Get "caption" -}}
+
+{{- with $src }}
+<figure class="page-inline-image">
+  <img
+    src="{{ . | relURL }}"
+    alt="{{ $alt }}"
+    loading="lazy"
+    decoding="async"
+  >
+  {{- with $caption }}
+    <figcaption>{{ . }}</figcaption>
+  {{- end }}
+</figure>
+{{- end }}

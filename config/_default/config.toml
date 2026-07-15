@@ -1,5 +1,5 @@
 baseURL = "http://localhost:1313/"
-title = "Papagena - Supervision"
+title = "Papagena – Supervision"
 theme = "Magnolia"
 
 defaultContentLanguage = "de"
@@ -20,7 +20,7 @@ disableKinds = ["taxonomy", "term"]
     target = "assets"
 
   [module.hugoVersion]
-    extended = false
+    extended = true
     min = "0.129.0"
 
 [markup]
@@ -30,198 +30,68 @@ disableKinds = ["taxonomy", "term"]
 
 
 # =========================================================
-# LANGUAGES
+# DEUTSCHE WEBSITE
 # =========================================================
 
 [languages]
 
-  # -------------------------
-  # DEUTSCH
-  # -------------------------
   [languages.de]
     disabled = false
     languageCode = "de-DE"
     languageName = "Deutsch"
     weight = 1
     contentDir = "content/de"
-    title = "Papagena - Supervision"
+    title = "Papagena – Supervision"
 
     [languages.de.params]
-      subtitle = "Supervision & Coaching"
+      subtitle = "Katja Gieselmann-Klose"
 
       [languages.de.params.footer]
-        contactName = "Papagena - Supervision"
-        contactSubtitle = "Supervision & Coaching"
+        contactName = "Papagena – Supervision"
+        contactSubtitle = "Katja Gieselmann-Klose"
         phone = "0151 40316908"
         email = "info@domain.de"
         addressTitle = "Praxis"
         addressLines = ["Straße 1", "64293 Darmstadt"]
         creditLine = "Webdesign: …"
 
+
+    # Hauptnavigation
+
     [[languages.de.menu.main]]
-      name = "Start"
+      name = "Home"
       url = "/"
       weight = 1
 
     [[languages.de.menu.main]]
+      name = "Supervision"
+      url = "/supervision/"
+      weight = 2
+
+    [[languages.de.menu.main]]
+      name = "Musiktherapie"
+      url = "/musiktherapie/"
+      weight = 3
+
+    [[languages.de.menu.main]]
       name = "Über mich"
       url = "/ueber-mich/"
-      weight = 2
-
-    [[languages.de.menu.main]]
-      name = "Angebot"
-      url = "/angebot/"
-      weight = 3
-
-    [[languages.de.menu.main]]
-      name = "Arbeitsweise"
-      url = "/arbeitsweise/"
       weight = 4
 
     [[languages.de.menu.main]]
-      name = "Ablauf"
-      url = "/ablauf/"
+      name = "Blog"
+      url = "https://jetztplaudertpapagena.blogspot.com/"
       weight = 5
 
-    [[languages.de.menu.main]]
-      name = "Kontakt"
-      url = "/kontakt/"
-      weight = 6
 
-    [[languages.de.menu.main]]
+    # Nur Footer
+
+    [[languages.de.menu.footer]]
       name = "Impressum"
       url = "/impressum/"
-      weight = 90
+      weight = 1
 
-    [[languages.de.menu.main]]
+    [[languages.de.menu.footer]]
       name = "Datenschutz"
       url = "/datenschutz/"
-      weight = 91
-
-
-  # -------------------------
-  # ENGLISH
-  # -------------------------
-  [languages.en]
-    disabled = false
-    languageCode = "en-US"
-    languageName = "English"
-    weight = 2
-    contentDir = "content/en"
-    title = "Papagena - Supervision"
-
-    [languages.en.params]
-      subtitle = "Supervision & Coaching"
-
-      [languages.en.params.footer]
-        contactName = "Papagena - Supervision"
-        contactSubtitle = "Supervision & Coaching"
-        phone = "0151 40316908"
-        email = "info@domain.de"
-        addressTitle = "Practice"
-        addressLines = ["Street 1", "64293 Darmstadt"]
-        creditLine = "Webdesign: …"
-
-    [[languages.en.menu.main]]
-      name = "Home"
-      url = "/en/"
-      weight = 1
-
-    [[languages.en.menu.main]]
-      name = "About"
-      url = "/en/ueber-mich/"
       weight = 2
-
-    [[languages.en.menu.main]]
-      name = "Services"
-      url = "/en/angebot/"
-      weight = 3
-
-    [[languages.en.menu.main]]
-      name = "Approach"
-      url = "/en/arbeitsweise/"
-      weight = 4
-
-    [[languages.en.menu.main]]
-      name = "Process"
-      url = "/en/ablauf/"
-      weight = 5
-
-    [[languages.en.menu.main]]
-      name = "Contact"
-      url = "/en/kontakt/"
-      weight = 6
-
-    [[languages.en.menu.main]]
-      name = "Legal Notice"
-      url = "/en/impressum/"
-      weight = 90
-
-    [[languages.en.menu.main]]
-      name = "Privacy Policy"
-      url = "/en/datenschutz/"
-      weight = 91
-
-
-  # -------------------------
-  # ITALIANO
-  # -------------------------
-  [languages.it]
-    disabled = false
-    languageCode = "it-IT"
-    languageName = "Italiano"
-    weight = 3
-    contentDir = "content/it"
-    title = "Papagena - Supervision"
-
-    [languages.it.params]
-      subtitle = "Supervisione & Coaching"
-
-      [languages.it.params.footer]
-        contactName = "Papagena - Supervision"
-        contactSubtitle = "Supervisione & Coaching"
-        phone = "0151 40316908"
-        email = "info@domain.de"
-        addressTitle = "Studio"
-        addressLines = ["Via 1", "64293 Darmstadt"]
-        creditLine = "Webdesign: …"
-
-    [[languages.it.menu.main]]
-      name = "Home"
-      url = "/it/"
-      weight = 1
-
-    [[languages.it.menu.main]]
-      name = "Chi sono"
-      url = "/it/ueber-mich/"
-      weight = 2
-
-    [[languages.it.menu.main]]
-      name = "Servizi"
-      url = "/it/angebot/"
-      weight = 3
-
-    [[languages.it.menu.main]]
-      name = "Metodo"
-      url = "/it/arbeitsweise/"
-      weight = 4
-
-    [[languages.it.menu.main]]
-      name = "Come funziona"
-      url = "/it/ablauf/"
-      weight = 5
-
-    [[languages.it.menu.main]]
-      name = "Contatto"
-      url = "/it/kontakt/"
-      weight = 6
-
-    [[languages.it.menu.main]]
-      name = "Note legali"
-      url = "/it/impressum/"
-      weight = 90
-
-    [[languages.it.menu.main]]
-      name = "Privacy"
-      url = "/it/datenschutz/"
-      weight = 91

@@ -1,6 +1,7 @@
 ---
 title: "Papagena – Supervision"
 description: "Supervision und Musiktherapie"
+translationKey: "home"
 ---
 
 Willkommen bei Papagena.

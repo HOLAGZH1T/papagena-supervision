@@ -48,16 +48,16 @@ body.site-bg {
    HEADER UND NAVIGATION
    ========================================================= */
 
-header,
-header.shadow-sm,
-.navbar,
-.navbar .container,
-.navbar .navbar-collapse,
-.navbar .dropdown-menu {
+.site-viewport > header,
+.site-viewport > header.shadow-sm,
+.site-viewport > header .navbar,
+.site-viewport > header .navbar .container,
+.site-viewport > header .navbar .navbar-collapse,
+.site-viewport > header .navbar .dropdown-menu {
   background: var(--bamboo-main) !important;
 }
 
-header.shadow-sm {
+.site-viewport > header.shadow-sm {
   box-shadow: 0 0.15rem 0.4rem rgba(34, 49, 26, 0.16) !important;
 }
 
@@ -413,7 +413,7 @@ header.shadow-sm {
    RESPONSIVE
    ========================================================= */
 
-@media (min-width: 1400px) {
+@media (min-width: 1200px) {
   .navbar .navbar-collapse {
     padding-top: 0;
   }

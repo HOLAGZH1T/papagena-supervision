@@ -29,10 +29,6 @@ disableKinds = ["taxonomy", "term"]
       unsafe = true
 
 
-# =========================================================
-# DEUTSCHE WEBSITE
-# =========================================================
-
 [languages]
 
   [languages.de]
@@ -54,9 +50,6 @@ disableKinds = ["taxonomy", "term"]
         addressTitle = "Praxis"
         addressLines = ["Straße 1", "64293 Darmstadt"]
         creditLine = "Webdesign: …"
-
-
-    # Hauptnavigation
 
     [[languages.de.menu.main]]
       name = "Home"
@@ -83,9 +76,6 @@ disableKinds = ["taxonomy", "term"]
       url = "https://jetztplaudertpapagena.blogspot.com/"
       weight = 5
 
-
-    # Nur Footer
-
     [[languages.de.menu.footer]]
       name = "Impressum"
       url = "/impressum/"
@@ -94,4 +84,116 @@ disableKinds = ["taxonomy", "term"]
     [[languages.de.menu.footer]]
       name = "Datenschutz"
       url = "/datenschutz/"
+      weight = 2
+
+
+  [languages.en]
+    disabled = false
+    languageCode = "en-US"
+    languageName = "English"
+    weight = 2
+    contentDir = "content/en"
+    title = "Papagena – Supervision"
+
+    [languages.en.params]
+      subtitle = "Katja Gieselmann-Klose"
+
+      [languages.en.params.footer]
+        contactName = "Papagena – Supervision"
+        contactSubtitle = "Katja Gieselmann-Klose"
+        phone = "0151 40316908"
+        email = "info@domain.de"
+        addressTitle = "Practice"
+        addressLines = ["Street 1", "64293 Darmstadt"]
+        creditLine = "Webdesign: …"
+
+    [[languages.en.menu.main]]
+      name = "Home"
+      url = "/en/"
+      weight = 1
+
+    [[languages.en.menu.main]]
+      name = "Supervision"
+      url = "/en/supervision/"
+      weight = 2
+
+    [[languages.en.menu.main]]
+      name = "Music Therapy"
+      url = "/en/music-therapy/"
+      weight = 3
+
+    [[languages.en.menu.main]]
+      name = "About me"
+      url = "/en/about-me/"
+      weight = 4
+
+    [[languages.en.menu.main]]
+      name = "Blog"
+      url = "https://jetztplaudertpapagena.blogspot.com/"
+      weight = 5
+
+    [[languages.en.menu.footer]]
+      name = "Legal Notice"
+      url = "/en/legal-notice/"
+      weight = 1
+
+    [[languages.en.menu.footer]]
+      name = "Privacy Policy"
+      url = "/en/privacy-policy/"
+      weight = 2
+
+
+  [languages.it]
+    disabled = false
+    languageCode = "it-IT"
+    languageName = "Italiano"
+    weight = 3
+    contentDir = "content/it"
+    title = "Papagena – Supervision"
+
+    [languages.it.params]
+      subtitle = "Katja Gieselmann-Klose"
+
+      [languages.it.params.footer]
+        contactName = "Papagena – Supervision"
+        contactSubtitle = "Katja Gieselmann-Klose"
+        phone = "0151 40316908"
+        email = "info@domain.de"
+        addressTitle = "Studio"
+        addressLines = ["Via 1", "64293 Darmstadt"]
+        creditLine = "Webdesign: …"
+
+    [[languages.it.menu.main]]
+      name = "Home"
+      url = "/it/"
+      weight = 1
+
+    [[languages.it.menu.main]]
+      name = "Supervisione"
+      url = "/it/supervisione/"
+      weight = 2
+
+    [[languages.it.menu.main]]
+      name = "Musicoterapia"
+      url = "/it/musicoterapia/"
+      weight = 3
+
+    [[languages.it.menu.main]]
+      name = "Chi sono"
+      url = "/it/chi-sono/"
+      weight = 4
+
+    [[languages.it.menu.main]]
+      name = "Blog"
+      url = "https://jetztplaudertpapagena.blogspot.com/"
+      weight = 5
+
+    [[languages.it.menu.footer]]
+      name = "Note legali"
+      url = "/it/note-legali/"
+      weight = 1
+
+    [[languages.it.menu.footer]]
+      name = "Privacy"
+      url = "/it/privacy/"
       weight = 2

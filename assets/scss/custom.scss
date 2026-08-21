@@ -41,7 +41,7 @@ body.site-bg {
 }
 
 .site-main {
-  background: transparent;
+  background: #fff;
 }
 
 /* =========================================================
@@ -223,7 +223,7 @@ body.site-bg {
 
 .simple-page {
   width: 100%;
-  padding: 3rem 1rem 4rem;
+  padding: 1rem 0;
   background: var(--bamboo-light);
 }
 
@@ -234,17 +234,21 @@ body.site-bg {
 }
 
 .simple-page-content {
-  padding: clamp(1.5rem, 4vw, 4rem);
-  background: rgba(255, 255, 255, 0.96);
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0;
+
+  background: transparent;
   color: var(--bamboo-text);
-  border: 1px solid var(--bamboo-border);
-  border-radius: 6px;
-  box-shadow: 0 8px 28px var(--bamboo-shadow);
+
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .simple-page-header {
-  margin-bottom: 2rem;
-  padding-bottom: 1.2rem;
+  margin-bottom: 1.6rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--bamboo-border);
 }
 
@@ -252,9 +256,9 @@ body.site-bg {
   margin: 0;
   color: var(--bamboo-dark);
   font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-size: clamp(1.9rem, 3.8vw, 3.1rem);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.12;
 }
 
 .simple-page-subtitle {
@@ -266,10 +270,10 @@ body.site-bg {
 
 .simple-page-body {
   max-width: 760px;
-  margin: 0 auto;
+  margin: 0;
   color: var(--bamboo-text);
-  font-size: 1.08rem;
-  line-height: 1.75;
+  font-size: 1.03rem;
+  line-height: 1.72;
 }
 
 .simple-page-body > h1:first-child {
@@ -319,6 +323,41 @@ body.site-bg {
 .simple-page-body a:hover,
 .simple-page-body a:focus {
   color: var(--bamboo-main) !important;
+}
+
+/* Home: ruhiger Einstieg und vorbereiteter Bildplatz */
+
+.home-simple-page .simple-page-content {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.home-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.home-intro-text > :last-child {
+  margin-bottom: 0;
+}
+
+.home-photo-placeholder {
+  min-height: 320px;
+  border-radius: 8px;
+  border: 1px solid rgba(64, 85, 47, 0.24);
+  background:
+    linear-gradient(135deg, rgba(111, 143, 69, 0.18), rgba(223, 233, 211, 0.72));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  color: var(--bamboo-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  text-align: center;
 }
 
 /* =========================================================
@@ -425,7 +464,7 @@ body.site-bg {
   }
 
   .simple-page {
-    padding: 1rem 0.75rem 2.5rem;
+    padding: 0.5rem 0.35rem 0.75rem;
   }
 
   .simple-page-content {
@@ -448,4 +487,137 @@ body.site-bg {
   .page-inline-image img {
     max-height: 360px;
   }
+
+  .home-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .home-photo-placeholder {
+    min-height: 220px;
+  }
 }
+
+
+/* =========================================================
+   FINAL OVERRIDE:
+   weißer Seitenhintergrund ohne Kartenfenster
+   ========================================================= */
+
+/* Jede unbeabsichtigte Außenlücke entfernen */
+html,
+body,
+body.site-bg,
+.site-viewport {
+  width: 100%;
+  min-height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Dünnen Rand bzw. Abstand links am Header entfernen */
+.site-viewport > header,
+.site-viewport > header.shadow-sm {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+/* Header bleibt bambusgrün und reicht vollständig über die Seite */
+.site-viewport > header,
+.site-viewport > header .navbar,
+.site-viewport > header .navbar-collapse,
+.site-viewport > header .dropdown-menu {
+  background-color: var(--bamboo-main) !important;
+}
+
+/* Weißer Hintergrund für den gesamten Inhaltsbereich */
+#content,
+.site-main,
+.simple-page,
+.home-simple-page {
+  background: #ffffff !important;
+}
+
+/* Bootstrap-Außenabstand des main-Elements neutralisieren */
+.site-main {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Kein hellgrüner Rahmenbereich mehr */
+.simple-page,
+.home-simple-page {
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 2.25rem 2rem 4rem !important;
+}
+
+/* Inhalt bleibt auf großen Bildschirmen lesbar */
+.simple-page-container {
+  width: 100% !important;
+  max-width: 1180px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+/* Das bisherige weiße Kartenfenster vollständig entfernen */
+.simple-page-content {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Titelbereich und Text beginnen an derselben linken Linie */
+.simple-page-header,
+.simple-page-body {
+  width: 100% !important;
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Abstand unter dem Titel bleibt erhalten */
+.simple-page-header {
+  margin-top: 0 !important;
+  margin-bottom: 2rem !important;
+  padding: 0 0 1.25rem !important;
+}
+
+/* Automatische Zentrierung des Fließtexts entfernen */
+.simple-page-body {
+  padding: 0 !important;
+}
+
+/* Inhaltselemente nicht zusätzlich nach rechts verschieben */
+.simple-page-body > :first-child {
+  margin-top: 0;
+}
+
+/* Mobildarstellung */
+@media (max-width: 768px) {
+  .simple-page,
+  .home-simple-page {
+    padding: 1.5rem 1.1rem 3rem !important;
+  }
+
+  .simple-page-container,
+  .simple-page-content,
+  .simple-page-header,
+  .simple-page-body {
+    width: 100% !important;
+    max-width: none !important;
+  }
+}
+

@@ -1,24 +1,25 @@
-
-{{- define "main" -}}
+{{ define "main" }}
 
 <section class="simple-page home-simple-page">
-  <div class="simple-page-container">
 
-    <article class="simple-page-content">
-      <header class="simple-page-header">
-        <h1>{{ .Title }}</h1>
+    <div class="simple-page-container">
 
-        {{ with .Description }}
-          <p class="simple-page-subtitle">{{ . }}</p>
-        {{ end }}
-      </header>
+        <header class="simple-page-header">
 
-      <div class="simple-page-body">
-        {{ .Content }}
-      </div>
-    </article>
+            <h1>{{ .Title }}</h1>
 
-  </div>
+            {{ with .Description }}
+            <p class="simple-page-subtitle">{{ . }}</p>
+            {{ end }}
+
+        </header>
+
+        <div class="simple-page-body">
+            {{ .Content }}
+        </div>
+
+    </div>
+
 </section>
 
-{{- end -}}
+{{ end }}
